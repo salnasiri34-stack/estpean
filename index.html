@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استبيان تطوير البيئة المدرسية - مدارس الحياة الأهلية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f4c81;
+            --secondary: #1e824c;
+            --danger: #dc2626;
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border-top: 6px solid var(--primary);
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background: linear-gradient(to bottom, #f8fafc, #ffffff);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            border-radius: 12px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        form {
+            padding: 25px;
+        }
+
+        .question-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: var(--primary);
+        }
+
+        .question-card.error-highlight {
+            border-color: var(--danger);
+            background: #fef2f2;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .required-star {
+            color: var(--danger);
+            font-size: 1.2rem;
+        }
+
+        .optional-tag {
+            font-size: 0.8rem;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .q-num {
+            background: var(--primary);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 12px 15px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .conditional-box {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed #cbd5e1;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .error-banner {
+            display: none;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #0b3963;
+        }
+
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .success-msg {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-msg h2 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            margin-top: 25px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="logo.png" alt="شعار مدارس الحياة الأهلية" class="logo" onerror="this.style.display='none'">
+        <h1>مدارس الحياة الأهلية</h1>
+        <p>استبيان آراء ومقترحات الطلاب لتطوير اليوم الدراسي</p>
+    </header>
+
+    <form id="surveyForm" novalidate>
+        <!-- السؤال الأول -->
+        <div class="question-card" id="card-q1">
+            <div class="question-title"><span class="q-num">1</span> هل تفضل نظام القاعات ؟ <span class="required-star">*</span></div>
+            <div class="options-group">
+                <label class="option-label">
+                    <input type="radio" name="q1" value="نعم" onchange="clearError('card-q1')"> نعم
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q1" value="لا" onchange="clearError('card-q1')"> لا
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال الثاني -->
+        <div class="question-card" id="card-q2">
+            <div class="question-title"><span class="q-num">2</span> هل وقت الحصة مناسب ؟ وكم تقترح ؟ <span class="required-star">*</span></div>
+            <div class="options-group">
+                <label class="option-label">
+                    <input type="radio" name="q2" value="35 دقيقة" onchange="clearError('card-q2')"> 35 دقيقة
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="45 دقيقة" onchange="clearError('card-q2')"> 45 دقيقة
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q2" value="70 دقيقة" onchange="clearError('card-q2')"> 70 دقيقة
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال الثالث -->
+        <div class="question-card" id="card-q3">
+            <div class="question-title"><span class="q-num">3</span> هل وقت الانصراف مناسب ؟ وكم تقترح ؟ <span class="required-star">*</span></div>
+            <div class="options-group">
+                <label class="option-label">
+                    <input type="radio" name="q3" value="1:35" onchange="clearError('card-q3')"> 1:35
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="1:45" onchange="clearError('card-q3')"> 1:45
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q3" value="2:00" onchange="clearError('card-q3')"> 2:00
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال الرابع -->
+        <div class="question-card" id="card-q4">
+            <div class="question-title"><span class="q-num">4</span> هل حصص الترفيه مناسبة ؟ <span class="required-star">*</span></div>
+            <div class="options-group">
+                <label class="option-label">
+                    <input type="radio" name="q4" value="نعم" onchange="toggleReason(false); clearError('card-q4')"> نعم
+                </label>
+                <label class="option-label">
+                    <input type="radio" name="q4" value="لا" onchange="toggleReason(true); clearError('card-q4')"> لا
+                </label>
+            </div>
+
+            <!-- يظهر فقط عند اختيار (لا) -->
+            <div class="conditional-box" id="reasonBox">
+                <label for="q4_reason" style="display:block; margin-bottom:8px; font-weight:700; color:#b91c1c;">لماذا ترى أنها غير مناسبة؟ <span class="required-star">*</span></label>
+                <textarea id="q4_reason" rows="3" placeholder="اكتب السبب هنا..." oninput="clearError('card-q4')"></textarea>
+            </div>
+        </div>
+
+        <!-- الاقتراحات والملاحظات (اختياري) -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="q-num">✎</span> الاقتراحات والملاحظات الأخرى
+                <span class="optional-tag">اختياري</span>
+            </div>
+            <textarea id="suggestions" rows="4" placeholder="اكتب أي اقتراحات أو ملاحظات تود إيصالها لإدارة المدرسة..."></textarea>
+        </div>
+
+        <div class="error-banner" id="errorBanner"></div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">إرسال الإجابات</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+        <h2>✅ تم إرسال إجاباتك بنجاح!</h2>
+        <p>شكراً لمشاركتك الفاعلة في تطوير مدارس الحياة الأهلية.</p>
+    </div>
+</div>
+
+<footer>
+    جميع الحقوق محفوظة &copy; 2026 | SULAIMAN
+</footer>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAmJSaCMf-UqQn4V9OEbtECke6JcFTYF8k",
+        authDomain: "astpean.firebaseapp.com",
+        projectId: "astpean",
+        storageBucket: "astpean.firebasestorage.app",
+        messagingSenderId: "893194982592",
+        appId: "1:893194982592:web:727b2568f912af954e0925",
+        measurementId: "G-Z51JEL5X0H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.toggleReason = function(show) {
+        const box = document.getElementById('reasonBox');
+        const input = document.getElementById('q4_reason');
+        if (show) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+            input.value = '';
+        }
+    };
+
+    window.clearError = function(cardId) {
+        document.getElementById(cardId).classList.remove('error-highlight');
+        document.getElementById('errorBanner').style.display = 'none';
+    };
+
+    function showValidationError(cardId, message) {
+        const card = document.getElementById(cardId);
+        const banner = document.getElementById('errorBanner');
+        card.classList.add('error-highlight');
+        banner.textContent = message;
+        banner.style.display = 'block';
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('surveyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // إزالة أي تمييز خطأ سابق
+        ['card-q1', 'card-q2', 'card-q3', 'card-q4'].forEach(id => {
+            document.getElementById(id).classList.remove('error-highlight');
+        });
+        document.getElementById('errorBanner').style.display = 'none';
+
+        const q1El = document.querySelector('input[name="q1"]:checked');
+        const q2El = document.querySelector('input[name="q2"]:checked');
+        const q3El = document.querySelector('input[name="q3"]:checked');
+        const q4El = document.querySelector('input[name="q4"]:checked');
+
+        // التحقق من حل كل سؤال بالترتيب
+        if (!q1El) {
+            return showValidationError('card-q1', '⚠️ يرجى الإجابة على السؤال الأول (نظام القاعات) قبل الإرسال.');
+        }
+        if (!q2El) {
+            return showValidationError('card-q2', '⚠️ يرجى الإجابة على السؤال الثاني (وقت الحصة) قبل الإرسال.');
+        }
+        if (!q3El) {
+            return showValidationError('card-q3', '⚠️ يرجى الإجابة على السؤال الثالث (وقت الانصراف) قبل الإرسال.');
+        }
+        if (!q4El) {
+            return showValidationError('card-q4', '⚠️ يرجى الإجابة على السؤال الرابع (حصص الترفيه) قبل الإرسال.');
+        }
+
+        const q4_reason_val = document.getElementById('q4_reason').value.trim();
+        if (q4El.value === 'لا' && !q4_reason_val) {
+            showValidationError('card-q4', '⚠️ يرجى كتابة سبب عدم مناسبة حصص الترفيه.');
+            document.getElementById('q4_reason').focus();
+            return;
+        }
+
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'جاري الإرسال...';
+
+        const suggestions = document.getElementById('suggestions').value.trim() || 'لا توجد ملاحظات';
+
+        try {
+            await addDoc(collection(db, "school_survey"), {
+                q1_halls: q1El.value,
+                q2_classTime: q2El.value,
+                q3_dismissalTime: q3El.value,
+                q4_entertainment: q4El.value,
+                q4_reason: q4El.value === 'لا' ? q4_reason_val : 'لا يوجد (مناسب)',
+                suggestions: suggestions,
+                createdAt: serverTimestamp()
+            });
+
+            document.getElementById('surveyForm').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+        } catch (error) {
+            alert('حدث خطأ أثناء الإرسال، تأكد من تفعيل Firestore Database في مشروعك: ' + error.message);
+            btn.disabled = false;
+            btn.textContent = 'إرسال الإجابات';
+        }
+    });
+</script>
+
+</body>
+</html>
